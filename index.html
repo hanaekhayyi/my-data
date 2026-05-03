@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Hanae Khayyi — Data Engineer & AI</title>
+  <title>Hanae Khayyi · Ingénieure Data & IA | Disponible Août 2026</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="description" content="Hanae Khayyi - Ingénieure Data Science & IA. Spécialisée en architectures multi-agents, RAG, Big Data temps réel. Disponible pour CDI à partir d'août 2026.">
+  <meta property="og:title" content="Hanae Khayyi · Ingénieure Data & IA">
+  <meta property="og:description" content="Architectures multi-agents, RAG, Big Data temps réel — impact métier mesurable.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
       --bg: #03050a;
@@ -195,7 +201,7 @@
     }
     .sec-eyebrow::after { content:''; display:block; width:32px; height:1px; background:var(--accent); opacity:0.5; }
     .sec-title {
-      font-size:clamp(1.8rem,3vw,2.5rem); font-weight:700;
+      font-size:clamp(2rem,4vw,3rem); font-weight:700;
       letter-spacing:-0.02em; line-height:1.1; margin-bottom:3rem;
     }
 
@@ -353,6 +359,7 @@
       padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; transition:all 0.25s;
     }
     .cert-card:hover { border-color:var(--accent); background:var(--surface2); }
+    .cert-card:hover svg:last-child { opacity:1 !important; }
     .cert-icon-wrap {
       width:36px; height:36px; border-radius:8px;
       background:rgba(99,179,237,0.08); border:1px solid rgba(99,179,237,0.15);
@@ -389,6 +396,32 @@
       font-size:0.75rem; color:var(--text3); position:relative; z-index:1;
     }
 
+
+    /* STICKY MOBILE CTA */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: rgba(3,5,10,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      z-index: 99;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .sticky-cta .btn-primary {
+      flex: 1;
+      justify-content: center;
+      max-width: 200px;
+    }
+    @media(max-width:600px) {
+      .sticky-cta { display: flex; }
+      body { padding-bottom: 80px; }
+    }
+
     @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
     @keyframes barGrow { to{transform:scaleX(1)} }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
@@ -411,6 +444,7 @@
       nav .nav-links { display:none; }
     }
   </style>
+<base target="_blank">
 </head>
 <body>
 
@@ -431,19 +465,19 @@
 <!-- HERO -->
 <section id="hero">
   <div>
-    <div class="hero-tag"><span class="dot"></span>Future Ingénieure d'État · ENSAH 2026</div>
+    <div class="hero-tag"><span class="dot"></span>Disponible pour CDI — À partir d'août 2026</div>
     <h1 class="hero-name"><span class="first">Hanae</span><span class="last">Khayyi</span></h1>
-    <div class="hero-title-line">Data Engineer &amp; Intelligence Artificielle</div>
+    <div class="hero-title-line">Ingénieure Data &amp; Intelligence Artificielle</div>
     <div class="hero-intro">
-      <p>Ingénieure des données en devenir, je construis des systèmes qui <strong>transforment des données brutes en décisions intelligentes</strong>. Passionnée par la science des données sous toutes ses formes — de l'architecture de pipelines temps réel aux modèles de deep learning — je crois que chaque dataset cache une histoire qui mérite d'être révélée.</p>
-      <p>Formée à l'<strong>ENSAH</strong> avec une double expertise en ingénierie des données et en intelligence artificielle, j'ai travaillé sur des projets allant du NLP aux architectures cloud en passant par le Big Data. <strong>Ma vision : faire de la donnée un levier stratégique</strong>, pas seulement un actif technique.</p>
+      <p>Je conçois et déploie des <strong>systèmes IA en production</strong> : architectures multi-agents, pipelines RAG, et infrastructures Big Data temps réel. Mon approche : <strong>impact métier mesurable</strong>, code propre, documentation rigoureuse.</p>
+      <p>Formée à l'<strong>ENSAH</strong> avec une double expertise en ingénierie des données et en intelligence artificielle, j'ai livré des solutions concrètes chez <strong>Maroclear</strong> (PFE multi-agents production), <strong>Capgemini</strong> (pipelines BI), et en <strong>recherche académique</strong> (NLP & deep learning).</p>
     </div>
     <div class="hero-ctas">
       <a href="mailto:hanaekhayyi7@gmail.com" class="btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         Me contacter
       </a>
-      <a href="https://www.linkedin.com/in/hanae-khayyi-a76241241/" target="_blank" class="btn-ghost">
+      <a href="https://www.linkedin.com/in/hanae-khayyi/" target="_blank" class="btn-ghost">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         LinkedIn
       </a>
@@ -463,13 +497,13 @@
         <div class="profile-info">
           <h3>Hanae Khayyi</h3>
           <p>Data Engineering & AI · ENSAH</p>
-          <div class="profile-status"><span class="dot"></span>Open to opportunities 2026</div>
+          <div class="profile-status"><span class="dot"></span>Disponible pour CDI — Août 2026</div>
         </div>
       </div>
       <div class="kpi-grid">
         <div class="kpi-box"><div class="kpi-value">10+</div><div class="kpi-label">Projets IA / Data</div></div>
-        <div class="kpi-box"><div class="kpi-value">4</div><div class="kpi-label">Stages terrain</div></div>
-        <div class="kpi-box"><div class="kpi-value">15+</div><div class="kpi-label">Certifications</div></div>
+        <div class="kpi-box"><div class="kpi-value">4+</div><div class="kpi-label">Expériences pro & recherche</div></div>
+        <div class="kpi-box"><div class="kpi-value">6+</div><div class="kpi-label">Certifications reconnues</div></div>
         <div class="kpi-box"><div class="kpi-value">5yr</div><div class="kpi-label">Formation ingénieure</div></div>
       </div>
       <div class="skill-bars">
@@ -479,7 +513,7 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
               ML / Deep Learning
             </span>
-            <span class="skill-bar-pct">90%</span>
+            <span class="skill-bar-pct">Avancé</span>
           </div>
           <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
         </div>
@@ -489,7 +523,7 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               Data Engineering
             </span>
-            <span class="skill-bar-pct">85%</span>
+            <span class="skill-bar-pct">Avancé</span>
           </div>
           <div class="skill-bar-track"><div class="skill-bar-fill green" style="width:85%"></div></div>
         </div>
@@ -499,7 +533,7 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               NLP & LLMs
             </span>
-            <span class="skill-bar-pct">82%</span>
+            <span class="skill-bar-pct">Avancé</span>
           </div>
           <div class="skill-bar-track"><div class="skill-bar-fill purple" style="width:82%"></div></div>
         </div>
@@ -509,7 +543,7 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
               Cloud & DevOps
             </span>
-            <span class="skill-bar-pct">75%</span>
+            <span class="skill-bar-pct">Intermédiaire</span>
           </div>
           <div class="skill-bar-track"><div class="skill-bar-fill gold" style="width:75%"></div></div>
         </div>
@@ -530,7 +564,7 @@
       <div class="about-text">
         <p>Étudiante en 5ème année à l'<strong>École Nationale des Sciences Appliquées d'Al Hoceïma</strong>, je me spécialise en ingénierie des données et intelligence artificielle. Mon parcours m'a permis de maîtriser l'ensemble du cycle de vie de la donnée : de la collecte et l'ingestion jusqu'à la modélisation avancée et la visualisation décisionnelle.</p>
         <p>Ce qui me définit, c'est une <strong>curiosité insatiable pour la science des données</strong> — comprendre non seulement comment construire des modèles, mais pourquoi ils fonctionnent, et comment les rendre utiles à l'échelle réelle. J'ai eu la chance de toucher à des sujets variés : architectures RAG, systèmes de recommandation par émotions, pipelines Big Data temps réel, et veille médiatique augmentée par LLMs.</p>
-        <p>Basée à Al Hoceïma, disponible pour des <strong>opportunités à partir d'août 2026</strong> — stage de fin d'études, poste full-time, ou collaboration recherche.</p>
+        <p>Disponible pour des <strong>opportunités à partir d'août 2026 (Rabat - Casablanca)</strong> — stage de fin d'études, poste full-time, ou collaboration recherche.</p>
       </div>
       <div class="about-langs">
         <div class="lang-title">
@@ -967,13 +1001,13 @@
         Contact
       </div>
       <h2 class="contact-headline">Travaillons<br/>ensemble</h2>
-      <p class="contact-sub">Disponible pour des opportunités à partir d'août 2026 — stages, postes full-time ou collaborations recherche.</p>
+      <p class="contact-sub">Je réponds sous 24h. Basée à Al Hoceïma, mobile au Maroc et à l'international. Disponible pour CDI, stage de fin d'études, ou collaboration recherche.</p>
       <a href="mailto:hanaekhayyi7@gmail.com" class="btn-primary" style="display:inline-flex;margin:0 auto;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         hanaekhayyi7@gmail.com
       </a>
       <div class="contact-links">
-        <a href="https://www.linkedin.com/in/hanae-khayyi-a76241241/" target="_blank" class="contact-link">
+        <a href="https://www.linkedin.com/in/hanae-khayyi/" target="_blank" class="contact-link">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           LinkedIn
         </a>
@@ -1004,5 +1038,17 @@
     grid.querySelectorAll('.reveal').forEach((card,i) => { card.style.transitionDelay=`${i*0.07}s`; });
   });
 </script>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+  <a href="mailto:hanaekhayyi7@gmail.com" class="btn-primary">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    Me contacter
+  </a>
+  <a href="tel:+212656985845" class="btn-ghost">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+</div>
 </body>
 </html>
