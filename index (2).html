@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hanae Khayyi — Data Engineer & AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #03050a;
+      --surface: #080d16;
+      --surface2: #0d1520;
+      --border: rgba(99,179,237,0.1);
+      --accent: #63b3ed;
+      --accent2: #9f7aea;
+      --accent3: #68d391;
+      --gold: #f6e05e;
+      --text: #e8f4fd;
+      --text2: #8ab4cc;
+      --text3: #4a7a99;
+      --glow: rgba(99,179,237,0.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(99,179,237,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(159,122,234,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 15%, rgba(99,179,237,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 45%, rgba(104,211,145,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 80%, rgba(159,122,234,0.3) 0%, transparent 100%),
+        radial-gradient(600px 600px at 80% 10%, rgba(99,179,237,0.04) 0%, transparent 70%),
+        radial-gradient(500px 500px at 10% 90%, rgba(159,122,234,0.04) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* SVG icons */
+    .ico { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .ico svg { display:block; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100; height:60px;
+      display:flex; align-items:center; justify-content:space-between; padding:0 5vw;
+      background:rgba(3,5,10,0.88); backdrop-filter:blur(24px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo {
+      font-family:'JetBrains Mono',monospace; font-size:0.85rem;
+      color:var(--accent); text-decoration:none; letter-spacing:0.05em;
+      display:flex; align-items:center; gap:0.5rem;
+    }
+    .nav-logo span { color:var(--text3); }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a {
+      color:var(--text3); text-decoration:none; font-size:0.78rem;
+      font-weight:500; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s;
+    }
+    .nav-links a:hover { color:var(--accent); }
+
+    section { position:relative; z-index:1; }
+
+    /* HERO */
+    #hero {
+      min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+      align-items:center; gap:4rem;
+      max-width:1200px; margin:0 auto; padding:8rem 5vw 4rem;
+    }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent3);
+      letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1.5rem;
+      opacity:0; animation:fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-tag .dot {
+      width:6px; height:6px; background:var(--accent3); border-radius:50%;
+      box-shadow:0 0 8px var(--accent3); animation:pulse 2s infinite; flex-shrink:0;
+    }
+    .hero-name {
+      font-weight:700; font-size:clamp(3rem,6vw,5.5rem);
+      line-height:1; letter-spacing:-0.03em; margin-bottom:0.5rem;
+      opacity:0; animation:fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-name .first { display:block; color:var(--text); }
+    .hero-name .last {
+      display:block;
+      background:linear-gradient(100deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .hero-title-line {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:1.1rem; color:var(--text3); margin-bottom:2rem;
+      opacity:0; animation:fadeUp 0.7s 0.3s forwards;
+    }
+    .hero-intro {
+      background:linear-gradient(135deg,rgba(99,179,237,0.06),rgba(159,122,234,0.04));
+      border:1px solid rgba(99,179,237,0.15); border-left:3px solid var(--accent);
+      border-radius:0 12px 12px 0; padding:1.5rem 1.75rem; margin-bottom:2.5rem;
+      opacity:0; animation:fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-intro p { color:var(--text2); font-size:0.93rem; line-height:1.85; }
+    .hero-intro p+p { margin-top:0.9rem; }
+    .hero-intro strong { color:var(--text); font-weight:600; }
+    .hero-ctas {
+      display:flex; gap:1rem; flex-wrap:wrap;
+      opacity:0; animation:fadeUp 0.7s 0.55s forwards;
+    }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:var(--accent); color:#03050a;
+      font-weight:700; font-size:0.82rem; letter-spacing:0.05em;
+      text-decoration:none; padding:0.75rem 1.75rem; border-radius:6px; transition:all 0.2s;
+    }
+    .btn-primary:hover { background:#90cdf4; transform:translateY(-2px); box-shadow:0 8px 24px rgba(99,179,237,0.3); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:transparent; color:var(--text2); font-weight:500; font-size:0.82rem;
+      text-decoration:none; padding:0.75rem 1.75rem;
+      border-radius:6px; border:1px solid var(--border); transition:all 0.2s;
+    }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+    /* PROFILE CARD */
+    .hero-right { opacity:0; animation:fadeUp 0.7s 0.4s forwards; }
+    .profile-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:20px; padding:2rem; position:relative; overflow:hidden;
+    }
+    .profile-card::before {
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:250px; height:250px;
+      background:radial-gradient(circle,rgba(99,179,237,0.1) 0%,transparent 70%);
+      border-radius:50%;
+    }
+    .profile-card-header {
+      display:flex; align-items:center; gap:1rem;
+      margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border);
+    }
+    .profile-avatar {
+      width:56px; height:56px; border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .profile-info h3 { font-size:0.95rem; font-weight:700; color:var(--text); }
+    .profile-info p { font-size:0.75rem; color:var(--text3); margin-top:0.15rem; }
+    .profile-status {
+      display:flex; align-items:center; gap:0.4rem;
+      font-size:0.7rem; color:var(--accent3); margin-top:0.35rem;
+    }
+    .profile-status .dot {
+      width:6px; height:6px; background:var(--accent3); border-radius:50%;
+      box-shadow:0 0 6px var(--accent3); animation:pulse 2s infinite; flex-shrink:0;
+    }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.5rem; }
+    .kpi-box {
+      background:var(--surface2); border:1px solid var(--border);
+      border-radius:10px; padding:1rem;
+    }
+    .kpi-value {
+      font-family:'JetBrains Mono',monospace; font-size:1.6rem; font-weight:700;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; line-height:1;
+    }
+    .kpi-label { font-size:0.7rem; color:var(--text3); margin-top:0.3rem; }
+    .skill-bars { display:flex; flex-direction:column; gap:0.65rem; }
+    .skill-bar-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; }
+    .skill-bar-name { font-size:0.72rem; color:var(--text2); font-weight:500; display:flex; align-items:center; gap:0.4rem; }
+    .skill-bar-pct { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text3); }
+    .skill-bar-track { height:4px; background:var(--surface2); border-radius:4px; overflow:hidden; }
+    .skill-bar-fill {
+      height:100%; border-radius:4px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      transform-origin:left; animation:barGrow 1.4s cubic-bezier(0.4,0,0.2,1) forwards; transform:scaleX(0);
+    }
+    .skill-bar-fill.green { background:linear-gradient(90deg,var(--accent3),#48bb78); animation-delay:0.15s; }
+    .skill-bar-fill.purple { background:linear-gradient(90deg,var(--accent2),#b794f4); animation-delay:0.3s; }
+    .skill-bar-fill.gold { background:linear-gradient(90deg,var(--gold),#ed8936); animation-delay:0.45s; }
+
+    /* SECTION HEADER */
+    .sec-eyebrow {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      font-family:'JetBrains Mono',monospace; font-size:0.65rem;
+      letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem;
+    }
+    .sec-eyebrow::after { content:''; display:block; width:32px; height:1px; background:var(--accent); opacity:0.5; }
+    .sec-title {
+      font-size:clamp(1.8rem,3vw,2.5rem); font-weight:700;
+      letter-spacing:-0.02em; line-height:1.1; margin-bottom:3rem;
+    }
+
+    /* ABOUT */
+    .about-wrap { max-width:1200px; margin:2rem auto; padding:0 5vw; }
+    .about-inner { background:var(--surface); border-radius:24px; padding:5rem 4rem; }
+    .about-grid { display:grid; grid-template-columns:3fr 2fr; gap:4rem; align-items:start; }
+    .about-text { color:var(--text2); line-height:1.9; }
+    .about-text p+p { margin-top:1.2rem; }
+    .about-text strong { color:var(--text); }
+    .about-langs { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:1.5rem; }
+    .lang-title {
+      display:flex; align-items:center; gap:0.5rem;
+      font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+      color:var(--text3); margin-bottom:1.25rem; font-weight:600;
+    }
+    .lang-item {
+      display:flex; align-items:center; gap:0.75rem;
+      padding:0.65rem 0; border-bottom:1px solid var(--border);
+    }
+    .lang-item:last-child { border-bottom:none; }
+    .lang-flag { width:28px; height:20px; border-radius:3px; overflow:hidden; flex-shrink:0; border:1px solid var(--border); }
+    .lang-flag svg { width:100%; height:100%; }
+    .lang-info { flex:1; }
+    .lang-name { font-size:0.82rem; font-weight:600; color:var(--text); }
+    .lang-level { font-size:0.7rem; color:var(--text3); }
+    .lang-badge {
+      font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+      padding:0.15rem 0.5rem; border-radius:4px;
+      background:rgba(99,179,237,0.1); color:var(--accent); border:1px solid rgba(99,179,237,0.2);
+    }
+    .lang-badge.native { background:rgba(104,211,145,0.1); color:var(--accent3); border-color:rgba(104,211,145,0.2); }
+    .lang-badge.b2 { background:rgba(246,224,94,0.1); color:var(--gold); border-color:rgba(246,224,94,0.2); }
+
+    /* SKILLS */
+    .skills-section { max-width:1200px; margin:0 auto; padding:7rem 5vw; }
+    .skills-mosaic { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .skill-tile {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; padding:1.5rem; transition:all 0.3s; position:relative; overflow:hidden;
+    }
+    .skill-tile::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg,var(--glow),transparent 60%);
+      opacity:0; transition:opacity 0.3s;
+    }
+    .skill-tile:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 12px 32px rgba(99,179,237,0.1); }
+    .skill-tile:hover::after { opacity:1; }
+    .skill-tile.wide { grid-column:span 2; }
+    .tile-icon-wrap {
+      width:38px; height:38px; border-radius:10px;
+      background:rgba(99,179,237,0.08); border:1px solid rgba(99,179,237,0.15);
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:0.85rem; position:relative; z-index:1;
+    }
+    .tile-label { font-size:0.8rem; font-weight:700; color:var(--text); margin-bottom:0.6rem; position:relative; z-index:1; }
+    .tile-tags { display:flex; flex-wrap:wrap; gap:0.35rem; position:relative; z-index:1; }
+    .tile-tag {
+      font-family:'JetBrains Mono',monospace; font-size:0.65rem; padding:0.18rem 0.5rem;
+      border-radius:4px; background:rgba(255,255,255,0.04); color:var(--text3); border:1px solid var(--border);
+    }
+
+    /* EXPERIENCE */
+    .exp-section { max-width:1200px; margin:0 auto; padding:0 5vw 7rem; }
+    .timeline { position:relative; padding-left:2.5rem; }
+    .timeline::before {
+      content:''; position:absolute; left:0; top:8px; bottom:0;
+      width:1px; background:linear-gradient(180deg,var(--accent) 0%,rgba(99,179,237,0.05) 100%);
+    }
+    .timeline-item { position:relative; margin-bottom:3rem; }
+    .timeline-item:last-child { margin-bottom:0; }
+    .timeline-dot {
+      position:absolute; left:-2.9rem; top:6px; width:10px; height:10px; border-radius:50%;
+      background:var(--accent); box-shadow:0 0 0 3px rgba(99,179,237,0.15),0 0 12px rgba(99,179,237,0.4);
+    }
+    .timeline-header {
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:1rem; margin-bottom:0.5rem; flex-wrap:wrap;
+    }
+    .timeline-company { font-size:1rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:0.5rem; }
+    .timeline-role { font-size:0.82rem; color:var(--accent); font-weight:500; }
+    .timeline-meta { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .t-badge { font-family:'JetBrains Mono',monospace; font-size:0.65rem; padding:0.2rem 0.6rem; border-radius:4px; font-weight:500; }
+    .t-badge.blue { background:rgba(99,179,237,0.1); color:var(--accent); border:1px solid rgba(99,179,237,0.2); }
+    .t-badge.green { background:rgba(104,211,145,0.1); color:var(--accent3); border:1px solid rgba(104,211,145,0.2); }
+    .t-badge.purple { background:rgba(159,122,234,0.1); color:var(--accent2); border:1px solid rgba(159,122,234,0.2); }
+    .timeline-bullets { list-style:none; margin:0.75rem 0 1rem; }
+    .timeline-bullets li {
+      font-size:0.88rem; color:var(--text2); padding-left:1.25rem;
+      position:relative; margin-bottom:0.4rem;
+    }
+    .timeline-bullets li::before { content:'→'; position:absolute; left:0; color:var(--accent); font-size:0.8rem; }
+    .tech-pills { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .tech-pill {
+      font-family:'JetBrains Mono',monospace; font-size:0.65rem; padding:0.2rem 0.55rem;
+      border-radius:4px; background:var(--surface2); color:var(--text3); border:1px solid var(--border);
+    }
+
+    /* PROJECTS */
+    .projects-wrap { max-width:1200px; margin:0 auto 2rem; padding:0 5vw; }
+    .projects-inner { background:var(--surface); border-radius:24px; padding:5rem 4rem; }
+    .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+    .project-card {
+      background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:2rem;
+      display:flex; flex-direction:column; gap:1rem; position:relative; overflow:hidden; transition:all 0.3s;
+    }
+    .project-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; opacity:0; transition:opacity 0.3s; }
+    .project-card.ml::before { background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+    .project-card.nlp::before { background:linear-gradient(90deg,var(--accent2),#b794f4); }
+    .project-card.rag::before { background:linear-gradient(90deg,var(--gold),var(--accent)); }
+    .project-card.cloud::before { background:linear-gradient(90deg,var(--accent3),var(--accent)); }
+    .project-card:hover { border-color:rgba(99,179,237,0.25); transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,0.3); }
+    .project-card:hover::before { opacity:1; }
+    .project-top { display:flex; justify-content:space-between; align-items:flex-start; }
+    .project-icon-wrap {
+      width:44px; height:44px; border-radius:12px;
+      background:rgba(99,179,237,0.08); border:1px solid rgba(99,179,237,0.15);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .project-type-badge {
+      font-size:0.62rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+      padding:0.25rem 0.65rem; border-radius:4px;
+    }
+    .badge-ml { background:rgba(99,179,237,0.12); color:var(--accent); border:1px solid rgba(99,179,237,0.2); }
+    .badge-nlp { background:rgba(159,122,234,0.12); color:var(--accent2); border:1px solid rgba(159,122,234,0.2); }
+    .badge-rag { background:rgba(246,224,94,0.12); color:var(--gold); border:1px solid rgba(246,224,94,0.2); }
+    .badge-cloud { background:rgba(104,211,145,0.12); color:var(--accent3); border:1px solid rgba(104,211,145,0.2); }
+    .project-name { font-size:1rem; font-weight:700; color:var(--text); line-height:1.3; }
+    .project-desc { font-size:0.85rem; color:var(--text2); line-height:1.75; flex:1; }
+    .project-footer { display:flex; flex-wrap:wrap; gap:0.35rem; }
+
+    /* EDUCATION */
+    .edu-section { max-width:1200px; margin:0 auto; padding:7rem 5vw; }
+    .edu-timeline { display:flex; flex-direction:column; gap:1.25rem; }
+    .edu-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:2rem;
+      display:grid; grid-template-columns:auto 1fr; gap:0 1.5rem; align-items:start; transition:all 0.25s;
+    }
+    .edu-card:hover { border-color:var(--accent); transform:translateX(4px); }
+    .edu-year-col { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent); padding-top:0.25rem; white-space:nowrap; }
+    .edu-degree-name { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:0.25rem; }
+    .edu-school-name { font-size:0.82rem; color:var(--text2); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem; }
+    .edu-mention {
+      display:inline-flex; align-items:center; gap:0.4rem;
+      font-size:0.7rem; font-weight:600; padding:0.2rem 0.6rem;
+      background:rgba(104,211,145,0.1); color:var(--accent3);
+      border-radius:4px; border:1px solid rgba(104,211,145,0.2);
+    }
+
+    /* CERTIFICATIONS */
+    .certs-section { max-width:1200px; margin:0 auto; padding:0 5vw 7rem; }
+    .certs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .cert-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:12px;
+      padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; transition:all 0.25s;
+    }
+    .cert-card:hover { border-color:var(--accent); background:var(--surface2); }
+    .cert-icon-wrap {
+      width:36px; height:36px; border-radius:8px;
+      background:rgba(99,179,237,0.08); border:1px solid rgba(99,179,237,0.15);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .cert-name { font-size:0.85rem; font-weight:600; color:var(--text); line-height:1.3; margin-bottom:0.25rem; }
+    .cert-issuer { font-size:0.72rem; color:var(--text3); }
+
+    /* CONTACT */
+    .contact-wrap { max-width:1200px; margin:0 auto; padding:0 5vw 5rem; }
+    .contact-inner {
+      background:var(--surface); border-radius:24px; padding:5rem 4rem;
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .contact-glow {
+      position:absolute; inset:0;
+      background:radial-gradient(ellipse at 50% 50%,rgba(99,179,237,0.06) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .contact-content { position:relative; z-index:1; max-width:600px; margin:0 auto; }
+    .contact-headline { font-size:clamp(2rem,4vw,3rem); font-weight:700; letter-spacing:-0.02em; margin-bottom:1rem; }
+    .contact-sub { color:var(--text2); font-size:0.95rem; margin-bottom:2.5rem; }
+    .contact-links { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; }
+    .contact-link {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      color:var(--text3); text-decoration:none; font-size:0.82rem; font-weight:500;
+      padding:0.6rem 1.2rem; border:1px solid var(--border); border-radius:6px; transition:all 0.2s;
+    }
+    .contact-link:hover { color:var(--accent); border-color:var(--accent); }
+
+    footer {
+      border-top:1px solid var(--border); padding:2rem 5vw;
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:0.75rem; color:var(--text3); position:relative; z-index:1;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes barGrow { to{transform:scaleX(1)} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s,transform 0.6s; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:900px) {
+      #hero { grid-template-columns:1fr; gap:2.5rem; }
+      .about-grid { grid-template-columns:1fr; }
+      .skills-mosaic { grid-template-columns:repeat(2,1fr); }
+      .skill-tile.wide { grid-column:span 2; }
+      .projects-grid { grid-template-columns:1fr; }
+      .certs-grid { grid-template-columns:repeat(2,1fr); }
+      .about-inner,.projects-inner,.contact-inner { padding:3rem 2rem; }
+    }
+    @media(max-width:600px) {
+      .skills-mosaic { grid-template-columns:1fr; }
+      .skill-tile.wide { grid-column:span 1; }
+      .certs-grid { grid-template-columns:1fr; }
+      nav .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+    hanae<span>.khayyi</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-tag"><span class="dot"></span>Future Ingénieure d'État · ENSAH 2026</div>
+    <h1 class="hero-name"><span class="first">Hanae</span><span class="last">Khayyi</span></h1>
+    <div class="hero-title-line">Data Engineer &amp; Intelligence Artificielle</div>
+    <div class="hero-intro">
+      <p>Ingénieure des données en devenir, je construis des systèmes qui <strong>transforment des données brutes en décisions intelligentes</strong>. Passionnée par la science des données sous toutes ses formes — de l'architecture de pipelines temps réel aux modèles de deep learning — je crois que chaque dataset cache une histoire qui mérite d'être révélée.</p>
+      <p>Formée à l'<strong>ENSAH</strong> avec une double expertise en ingénierie des données et en intelligence artificielle, j'ai travaillé sur des projets allant du NLP aux architectures cloud en passant par le Big Data. <strong>Ma vision : faire de la donnée un levier stratégique</strong>, pas seulement un actif technique.</p>
+    </div>
+    <div class="hero-ctas">
+      <a href="mailto:hanaekhayyi7@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Me contacter
+      </a>
+      <a href="https://www.linkedin.com/in/hanae-khayyi-a76241241/" target="_blank" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/hanaekhayyi" target="_blank" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div class="profile-avatar">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+        </div>
+        <div class="profile-info">
+          <h3>Hanae Khayyi</h3>
+          <p>Data Engineering & AI · ENSAH</p>
+          <div class="profile-status"><span class="dot"></span>Open to opportunities 2026</div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-value">10+</div><div class="kpi-label">Projets IA / Data</div></div>
+        <div class="kpi-box"><div class="kpi-value">4</div><div class="kpi-label">Stages terrain</div></div>
+        <div class="kpi-box"><div class="kpi-value">15+</div><div class="kpi-label">Certifications</div></div>
+        <div class="kpi-box"><div class="kpi-value">5yr</div><div class="kpi-label">Formation ingénieure</div></div>
+      </div>
+      <div class="skill-bars">
+        <div>
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              ML / Deep Learning
+            </span>
+            <span class="skill-bar-pct">90%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div>
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Data Engineering
+            </span>
+            <span class="skill-bar-pct">85%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill green" style="width:85%"></div></div>
+        </div>
+        <div>
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              NLP & LLMs
+            </span>
+            <span class="skill-bar-pct">82%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" style="width:82%"></div></div>
+        </div>
+        <div>
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              Cloud & DevOps
+            </span>
+            <span class="skill-bar-pct">75%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill gold" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="about">
+  <div class="about-inner reveal">
+    <div class="sec-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      À propos
+    </div>
+    <h2 class="sec-title">Mon profil</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Étudiante en 5ème année à l'<strong>École Nationale des Sciences Appliquées d'Al Hoceïma</strong>, je me spécialise en ingénierie des données et intelligence artificielle. Mon parcours m'a permis de maîtriser l'ensemble du cycle de vie de la donnée : de la collecte et l'ingestion jusqu'à la modélisation avancée et la visualisation décisionnelle.</p>
+        <p>Ce qui me définit, c'est une <strong>curiosité insatiable pour la science des données</strong> — comprendre non seulement comment construire des modèles, mais pourquoi ils fonctionnent, et comment les rendre utiles à l'échelle réelle. J'ai eu la chance de toucher à des sujets variés : architectures RAG, systèmes de recommandation par émotions, pipelines Big Data temps réel, et veille médiatique augmentée par LLMs.</p>
+        <p>Basée à Al Hoceïma, disponible pour des <strong>opportunités à partir d'août 2026</strong> — stage de fin d'études, poste full-time, ou collaboration recherche.</p>
+      </div>
+      <div class="about-langs">
+        <div class="lang-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Langues
+        </div>
+        <div class="lang-item">
+          <div class="lang-flag"><svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="2" fill="#c1272d"/><polygon points="1.5,0.45 1.65,0.9 2.05,0.9 1.72,1.15 1.85,1.6 1.5,1.35 1.15,1.6 1.28,1.15 0.95,0.9 1.35,0.9" fill="#006233"/></svg></div>
+          <div class="lang-info"><div class="lang-name">Arabe</div><div class="lang-level">Langue maternelle</div></div>
+          <div class="lang-badge native">Natif</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-flag"><svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></div>
+          <div class="lang-info"><div class="lang-name">Français</div><div class="lang-level">Courant · Option française</div></div>
+          <div class="lang-badge">C1</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-flag"><svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="2" fill="#012169"/><path d="M0,0 L3,2 M3,0 L0,2" stroke="#fff" stroke-width="0.4"/><path d="M0,0 L3,2 M3,0 L0,2" stroke="#C8102E" stroke-width="0.2"/><path d="M1.5,0 V2 M0,1 H3" stroke="#fff" stroke-width="0.6"/><path d="M1.5,0 V2 M0,1 H3" stroke="#C8102E" stroke-width="0.35"/></svg></div>
+          <div class="lang-info"><div class="lang-name">Anglais</div><div class="lang-level">Technique & professionnel</div></div>
+          <div class="lang-badge b2">B2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="sec-eyebrow reveal">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    Stack technique
+  </div>
+  <h2 class="sec-title reveal">Mes expertises</h2>
+  <div class="skills-mosaic">
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <div class="tile-label">Langages</div>
+      <div class="tile-tags"><span class="tile-tag">Python</span><span class="tile-tag">SQL</span><span class="tile-tag">R</span><span class="tile-tag">Java</span><span class="tile-tag">JavaScript</span><span class="tile-tag">Scala</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div class="tile-label">Machine Learning</div>
+      <div class="tile-tags"><span class="tile-tag">Scikit-learn</span><span class="tile-tag">PyTorch</span><span class="tile-tag">TensorFlow</span><span class="tile-tag">Keras</span><span class="tile-tag">XGBoost</span></div>
+    </div>
+
+    <div class="skill-tile wide reveal">
+      <div class="tile-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+      <div class="tile-label">Big Data & Data Engineering</div>
+      <div class="tile-tags"><span class="tile-tag">Apache Spark</span><span class="tile-tag">Apache Kafka</span><span class="tile-tag">Apache Flink</span><span class="tile-tag">Hadoop</span><span class="tile-tag">Airflow</span><span class="tile-tag">dbt</span><span class="tile-tag">ETL Pipelines</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap" style="background:rgba(159,122,234,0.08);border-color:rgba(159,122,234,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="tile-label">NLP & LLMs</div>
+      <div class="tile-tags"><span class="tile-tag">Transformers</span><span class="tile-tag">LangChain</span><span class="tile-tag">HuggingFace</span><span class="tile-tag">RAG</span><span class="tile-tag">FAISS</span><span class="tile-tag">Mistral AI</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap" style="background:rgba(104,211,145,0.08);border-color:rgba(104,211,145,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+      <div class="tile-label">Cloud & DevOps</div>
+      <div class="tile-tags"><span class="tile-tag">Azure</span><span class="tile-tag">AWS</span><span class="tile-tag">Docker</span><span class="tile-tag">Git</span><span class="tile-tag">GitHub Actions</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap" style="background:rgba(246,224,94,0.08);border-color:rgba(246,224,94,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="tile-label">BI & Visualisation</div>
+      <div class="tile-tags"><span class="tile-tag">Power BI</span><span class="tile-tag">Matplotlib</span><span class="tile-tag">Plotly</span><span class="tile-tag">Streamlit</span><span class="tile-tag">Grafana</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+      <div class="tile-label">Bases de données</div>
+      <div class="tile-tags"><span class="tile-tag">PostgreSQL</span><span class="tile-tag">MongoDB</span><span class="tile-tag">MySQL</span><span class="tile-tag">Redis</span><span class="tile-tag">Cassandra</span></div>
+    </div>
+
+    <div class="skill-tile reveal">
+      <div class="tile-icon-wrap" style="background:rgba(159,122,234,0.08);border-color:rgba(159,122,234,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <div class="tile-label">Web & Frameworks</div>
+      <div class="tile-tags"><span class="tile-tag">Flask</span><span class="tile-tag">FastAPI</span><span class="tile-tag">React</span><span class="tile-tag">Gradio</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="exp-section" id="experience">
+  <div class="sec-eyebrow reveal">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    Expérience
+  </div>
+  <h2 class="sec-title reveal">Parcours terrain</h2>
+  
+  <div class="exp-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;">
+
+    <!-- Exp 1 : Maroclear PFE -->
+    <div class="exp-card reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:0.5rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Maroclear
+          </div>
+          <div style="font-size:0.82rem;color:var(--accent);font-weight:500;margin-top:0.25rem;">Stagiaire PFE — IA & Systèmes Multi-Agents</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(99,179,237,0.1);color:var(--accent);border:1px solid rgba(99,179,237,0.2);">PFE</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(104,211,145,0.1);color:var(--accent3);border:1px solid rgba(104,211,145,0.2);">Fév – Août 2026</span>
+        </div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Casablanca · 6 mois
+      </div>
+      <ul style="list-style:none;margin:0.75rem 0;display:flex;flex-direction:column;gap:0.5rem;">
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent);">→</span>
+          Architecture multi-agents (classification, information, réglementaire, auto-remplissage) orchestrée via <strong style="color:var(--text);">LangGraph</strong> et <strong style="color:var(--text);">LangChain</strong>
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent);">→</span>
+          Système <strong style="color:var(--text);">RAG</strong> exploitant la base documentaire métier — réponses contextuelles précises
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent);">→</span>
+          Qualification automatique des demandes (incident P1–P4, réclamation) — réduction de la charge manuelle
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent);">→</span>
+          Déploiement production via <strong style="color:var(--text);">API REST (FastAPI)</strong> conteneurisée avec <strong style="color:var(--text);">Docker</strong>
+        </li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Python</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">LangChain</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">LangGraph</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">RAG</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">FastAPI</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Docker</span>
+      </div>
+    </div>
+
+    <!-- Exp 2 : Capgemini -->
+    <div class="exp-card reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent3),var(--gold));"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:0.5rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Capgemini Engineering
+          </div>
+          <div style="font-size:0.82rem;color:var(--accent3);font-weight:500;margin-top:0.25rem;">Stagiaire Ingénierie des Données</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(246,224,94,0.1);color:var(--gold);border:1px solid rgba(246,224,94,0.2);">Stage</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(104,211,145,0.1);color:var(--accent3);border:1px solid rgba(104,211,145,0.2);">Juil – Sept 2025</span>
+        </div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Casablanca · 2 mois
+      </div>
+      <ul style="list-style:none;margin:0.75rem 0;display:flex;flex-direction:column;gap:0.5rem;">
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent3);">→</span>
+          Conception d'un <strong style="color:var(--text);">pipeline ETL complet</strong> : collecte, préparation et analyse des données de réservation interne
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent3);">→</span>
+          Tableaux de bord <strong style="color:var(--text);">Power BI</strong> interactifs pour le pilotage des KPIs métiers en temps réel
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent3);">→</span>
+          Automatisation via <strong style="color:var(--text);">Power Apps</strong> et <strong style="color:var(--text);">Power Automate</strong> — gain de productivité mesurable
+        </li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Power Apps</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Power Automate</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Power BI</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">SharePoint</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">ETL</span>
+      </div>
+    </div>
+
+    <!-- Exp 3 : Recherche Université -->
+    <div class="exp-card reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent2),var(--accent));"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:0.5rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Université Abdelmalek Essaadi
+          </div>
+          <div style="font-size:0.82rem;color:var(--accent2);font-weight:500;margin-top:0.25rem;">Stagiaire Recherche — Deep Learning & NLP</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(159,122,234,0.1);color:var(--accent2);border:1px solid rgba(159,122,234,0.2);">Recherche</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(104,211,145,0.1);color:var(--accent3);border:1px solid rgba(104,211,145,0.2);">Juil – Sept 2024</span>
+        </div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Al Hoceïma · 2 mois
+      </div>
+      <ul style="list-style:none;margin:0.75rem 0;display:flex;flex-direction:column;gap:0.5rem;">
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent2);">→</span>
+          Préparation de corpus textuels et entraînement de modèles de <strong style="color:var(--text);">deep learning séquentiels</strong>
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent2);">→</span>
+          Génération automatique de documentation de code via <strong style="color:var(--text);">LLMs & NLP</strong>
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--accent2);">→</span>
+          Évaluation comparative d'architectures (BLEU, ROUGE, métriques métier)
+        </li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Python</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">PyTorch</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">LLMs</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">NLP</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Transformers</span>
+      </div>
+    </div>
+
+    <!-- Exp 4 : RADEM -->
+    <div class="exp-card reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--accent2));"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:0.5rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            RADEM
+          </div>
+          <div style="font-size:0.82rem;color:var(--gold);font-weight:500;margin-top:0.25rem;">Stagiaire Développement Web Full-Stack</div>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(246,224,94,0.1);color:var(--gold);border:1px solid rgba(246,224,94,0.2);">Dev Web</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500;background:rgba(104,211,145,0.1);color:var(--accent3);border:1px solid rgba(104,211,145,0.2);">Juin – Juil 2024</span>
+        </div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Meknès · 1 mois
+      </div>
+      <ul style="list-style:none;margin:0.75rem 0;display:flex;flex-direction:column;gap:0.5rem;">
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--gold);">→</span>
+          Plateforme web de gestion des demandes administratives — <strong style="color:var(--text);">de la conception au déploiement</strong>
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--gold);">→</span>
+          Fonctionnalités complètes : saisie, suivi en temps réel, validation et archivage
+        </li>
+        <li style="font-size:0.88rem;color:var(--text2);padding-left:1.25rem;position:relative;line-height:1.7;">
+          <span style="position:absolute;left:0;top:0.5em;color:var(--gold);">→</span>
+          Architecture MVC avec <strong style="color:var(--text);">Flask</strong>, base <strong style="color:var(--text);">MySQL</strong>, interface responsive
+        </li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Python</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">Flask</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">MySQL</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">JavaScript</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:4px;background:var(--bg);color:var(--text3);border:1px solid var(--border);">HTML/CSS</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="projects-wrap" id="projects">
+  <div class="projects-inner reveal">
+    <div class="sec-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Projets
+    </div>
+    <h2 class="sec-title">Réalisations académiques</h2>
+    <div class="projects-grid">
+      <div class="project-card ml reveal">
+        <div class="project-top">
+          <div class="project-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <span class="project-type-badge badge-ml">Big Data · ML</span>
+        </div>
+        <div class="project-name">Système de tarification télécom prédictif</div>
+        <div class="project-desc">Modélisation prédictive sur données massives en temps réel : analyse exploratoire, sélection de variables, entraînement de modèles de régression et classification pour l'optimisation tarifaire.</div>
+        <div class="project-footer"><span class="tech-pill">Apache Spark</span><span class="tech-pill">Flink</span><span class="tech-pill">Kafka</span><span class="tech-pill">Scikit-learn</span><span class="tech-pill">Docker</span><span class="tech-pill">MongoDB</span><span class="tech-pill">Power BI</span></div>
+      </div>
+      <div class="project-card nlp reveal">
+        <div class="project-top">
+          <div class="project-icon-wrap" style="background:rgba(159,122,234,0.08);border-color:rgba(159,122,234,0.15);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="project-type-badge badge-nlp">NLP · Transformers</span>
+        </div>
+        <div class="project-name">Recommandeur basé sur les émotions</div>
+        <div class="project-desc">Système de recommandation personnalisée reposant sur la détection d'émotions dans des textes, avec classification multi-classes via Transformers pré-entraînés.</div>
+        <div class="project-footer"><span class="tech-pill">Python</span><span class="tech-pill">NLP</span><span class="tech-pill">Transformers</span><span class="tech-pill">Scikit-learn</span><span class="tech-pill">HuggingFace</span></div>
+      </div>
+      <div class="project-card rag reveal">
+        <div class="project-top">
+          <div class="project-icon-wrap" style="background:rgba(246,224,94,0.08);border-color:rgba(246,224,94,0.15);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="project-type-badge badge-rag">RAG · LLM</span>
+        </div>
+        <div class="project-name">Document Analysis Chatbot — Architecture RAG</div>
+        <div class="project-desc">Extraction de connaissances à partir de documents non structurés, combinant indexation vectorielle, recherche sémantique et génération augmentée par LLM.</div>
+        <div class="project-footer"><span class="tech-pill">LangChain</span><span class="tech-pill">Mistral AI</span><span class="tech-pill">HuggingFace</span><span class="tech-pill">FAISS</span><span class="tech-pill">Gradio</span></div>
+      </div>
+      <div class="project-card cloud reveal">
+        <div class="project-top">
+          <div class="project-icon-wrap" style="background:rgba(104,211,145,0.08);border-color:rgba(104,211,145,0.15);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+          <span class="project-type-badge badge-cloud">Data · Cloud</span>
+        </div>
+        <div class="project-name">Assistant IA de veille médiatique</div>
+        <div class="project-desc">Pipeline data complet combinant ingestion, traitement temps réel, agrégation et analyse automatique de l'information médiatique par LLMs — déployé sur Azure.</div>
+        <div class="project-footer"><span class="tech-pill">Azure</span><span class="tech-pill">LLMs</span><span class="tech-pill">Flask</span><span class="tech-pill">Power BI</span><span class="tech-pill">Azure Blob</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="edu-section" id="education">
+  <div class="sec-eyebrow reveal">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    Formation
+  </div>
+  <h2 class="sec-title reveal">Parcours académique</h2>
+  <div class="edu-timeline">
+    <div class="edu-card reveal">
+      <div class="edu-year-col">2021 – 2026</div>
+      <div>
+        <div class="edu-degree-name">Diplôme d'Ingénieure d'État · Ingénierie des Données & Intelligence Artificielle</div>
+        <div class="edu-school-name">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          École Nationale des Sciences Appliquées d'Al Hoceïma (ENSAH) · Maroc
+        </div>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year-col">2021</div>
+      <div>
+        <div class="edu-degree-name">Baccalauréat Sciences Physiques · Option française</div>
+        <div class="edu-school-name">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Lycée Qualifiant Omar Ibn Al-Khattab · Meknès
+        </div>
+        <span class="edu-mention">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Mention Très Bien
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="certs-section" id="certifications">
+  <div class="sec-eyebrow reveal">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+    Certifications
+  </div>
+  <h2 class="sec-title reveal">Reconnaissances</h2>
+  <div class="certs-grid">
+
+    <a href="https://www.credly.com/badges/e959ffb3-38a7-4bcf-b5ac-c1fc7c33b340/public_url" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">AWS Educate Machine Learning Foundations</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <a href="https://www.linkedin.com/learning/certificates/2c8c8d1547fff7cca768ab643cc724b47b780391d7c5170491277da0855bbf76" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">Préparer votre carrière dans l'IA Générative</div>
+        <div class="cert-issuer">Microsoft & LinkedIn Learning</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <a href="https://learn.365datascience.com/certificates/CC-638371D409/" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">Python Intermediate</div>
+        <div class="cert-issuer">365 Data Science</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <a href="https://learn.365datascience.com/certificates/CC-86A3C2CDCA/" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">Power BI</div>
+        <div class="cert-issuer">365 Data Science</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <a href="https://learn.365datascience.com/certificates/CC-A4F5E1B891/" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">Introduction to Data and Data Science</div>
+        <div class="cert-issuer">365 Data Science</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+    <a href="https://learn.365datascience.com/certificates/CC-501B844DF4/" target="_blank" rel="noopener noreferrer" class="cert-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="cert-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+      <div style="flex:1;">
+        <div class="cert-name">Introduction to Data Engineering</div>
+        <div class="cert-issuer">365 Data Science</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0;transition:opacity 0.2s;"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-glow"></div>
+    <div class="contact-content">
+      <div class="sec-eyebrow" style="justify-content:center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contact
+      </div>
+      <h2 class="contact-headline">Travaillons<br/>ensemble</h2>
+      <p class="contact-sub">Disponible pour des opportunités à partir d'août 2026 — stages, postes full-time ou collaborations recherche.</p>
+      <a href="mailto:hanaekhayyi7@gmail.com" class="btn-primary" style="display:inline-flex;margin:0 auto;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        hanaekhayyi7@gmail.com
+      </a>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/hanae-khayyi-a76241241/" target="_blank" class="contact-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/hanaekhayyi" target="_blank" class="contact-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        <a href="tel:+212656985845" class="contact-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +212 6 56 98 58 45
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Hanae Khayyi</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;">data_engineer &amp;&amp; ai_enthusiast</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);} });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.skills-mosaic,.projects-grid,.certs-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((card,i) => { card.style.transitionDelay=`${i*0.07}s`; });
+  });
+</script>
+</body>
+</html>
